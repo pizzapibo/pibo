@@ -4,7 +4,7 @@
       "name": "ترافل چیکن",
       "category": "ایتالیایی",
       "desc": "مرغ مرينت شده،موزارلا،قارچ,سس\nترافل، فلفل دلمه، زيتون",
-      "price": 770000,
+      "price": 870000,
       "emoji": "🍽️",
       "image": "",
       "diameter": null,
@@ -13,7 +13,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 890000,
+          "price": 995000,
           "doughColors": [
             "plain"
           ],
@@ -24,7 +24,7 @@
         },
         {
           "diameter": 25,
-          "price": 770000,
+          "price": 870000,
           "doughColors": [
             "plain"
           ],
@@ -36,13 +36,13 @@
       ],
       "glb": "models/truffle-chicken.glb",
       "usdz": "models/truffle-chicken.usdz",
-      "order": 71
+      "order": 85
     },
     "garlic-steak": {
       "name": "گارلیک استیک",
       "category": "ایتالیایی",
       "desc": "استيک گوساله مرينيت شده، موزارلا,سس\nسير ،قارچ",
-      "price": 1065000,
+      "price": 1170000,
       "emoji": "🍽️",
       "image": "",
       "diameter": null,
@@ -51,7 +51,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 1190000,
+          "price": 1295000,
           "doughColors": [
             "plain"
           ],
@@ -62,7 +62,7 @@
         },
         {
           "diameter": 25,
-          "price": 1065000,
+          "price": 1170000,
           "doughColors": [
             "plain"
           ],
@@ -74,13 +74,13 @@
       ],
       "glb": "models/garlic-steak.glb",
       "usdz": "models/garlic-steak.usdz",
-      "order": 56
+      "order": 80
     },
     "smoky-beef": {
       "name": "میت لاورز",
       "category": "ایتالیایی",
       "desc": "گوشت رست بيف، موزارلا، سس مخصوص پيبو ،قارچ، فلفل دلمه، زيتون",
-      "price": 995000,
+      "price": 1100000,
       "emoji": "🍽️",
       "image": "",
       "diameter": null,
@@ -89,7 +89,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 1175000,
+          "price": 1280000,
           "doughColors": [
             "plain"
           ],
@@ -100,7 +100,7 @@
         },
         {
           "diameter": 25,
-          "price": 995000,
+          "price": 1100000,
           "doughColors": [
             "plain"
           ],
@@ -112,13 +112,13 @@
       ],
       "glb": "models/smoky-beef.glb",
       "usdz": "models/smoky-beef.usdz",
-      "order": 59
+      "order": 84
     },
     "pibo-chef-special": {
       "name": "موناکو",
       "category": "ایتالیایی",
       "desc": "گوشت رست بيف, بيكن ايرلندى،سیب زمینی سرخ شده، سس مخصوص پيبو، موزارلا، پنير گودا، قارچ، فلفل دلمه، زيتون",
-      "price": 1200000,
+      "price": 1335000,
       "emoji": "🍽️",
       "image": "",
       "diameter": null,
@@ -127,7 +127,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 1200000,
+          "price": 1335000,
           "doughColors": [
             "plain"
           ],
@@ -150,13 +150,13 @@
       ],
       "glb": "models/pibo-chef-special.glb",
       "usdz": "models/pibo-chef-special.usdz",
-      "order": 79
+      "order": 93
     },
     "margherita": {
       "name": "مارگاریتا",
       "category": "ایتالیایی",
       "desc": "سس گوجه فرنگى، موزارلا، گوجه\nگیلاسى، ريحان، روغن زيتون",
-      "price": 630000,
+      "price": 640000,
       "emoji": "🍽️",
       "image": "",
       "diameter": null,
@@ -165,7 +165,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 680000,
+          "price": 700000,
           "doughColors": [
             "plain",
             "green"
@@ -177,7 +177,7 @@
         },
         {
           "diameter": 25,
-          "price": 630000,
+          "price": 640000,
           "doughColors": [
             "plain",
             "green"
@@ -190,13 +190,13 @@
       ],
       "glb": "models/margherita.glb",
       "usdz": "models/margherita.usdz",
-      "order": 78
+      "order": 92
     },
     "misto-speciale": {
       "name": "میستو روسو",
       "category": "ایتالیایی",
       "desc": "بيكن ايرلندى، سس گوجه، موزارلا، قارچ, فلفل دلمه، زيتون",
-      "price": 940000,
+      "price": 1090000,
       "emoji": "🍽️",
       "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.webp",
       "diameter": null,
@@ -205,7 +205,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 1135000,
+          "price": 1285000,
           "doughColors": [
             "plain"
           ],
@@ -216,7 +216,7 @@
         },
         {
           "diameter": 25,
-          "price": 940000,
+          "price": 1090000,
           "doughColors": [
             "plain"
           ],
@@ -228,13 +228,13 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.usdz",
-      "order": 73
+      "order": 87
     },
     "pepperoni": {
       "name": "پپرونی",
       "category": "ایتالیایی",
       "desc": "پپرونی، سس مخصوص پيبو ،موزارلا، ،فلفل هالوپینو",
-      "price": 760000,
+      "price": 835000,
       "emoji": "🍽️",
       "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pepperoni/pepperoni.webp",
       "diameter": null,
@@ -243,7 +243,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 885000,
+          "price": 960000,
           "doughColors": [
             "plain"
           ],
@@ -254,7 +254,7 @@
         },
         {
           "diameter": 25,
-          "price": 760000,
+          "price": 835000,
           "doughColors": [
             "plain"
           ],
@@ -266,13 +266,13 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pepperoni/pepperoni.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pepperoni/pepperoni.usdz",
-      "order": 75
+      "order": 89
     },
     "buffalo-chicken": {
       "name": "بوفالو چیکن",
       "category": "ایتالیایی",
       "desc": "مرغ مرينيت شده، موزارلا، سس\nبوفالو، فلفل هالوپينو",
-      "price": 745000,
+      "price": 800000,
       "emoji": "🍽️",
       "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/chiken%20buffalo/buffalo.webp",
       "diameter": null,
@@ -281,7 +281,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 875000,
+          "price": 930000,
           "doughColors": [
             "plain"
           ],
@@ -292,7 +292,7 @@
         },
         {
           "diameter": 25,
-          "price": 745000,
+          "price": 800000,
           "doughColors": [
             "plain"
           ],
@@ -304,7 +304,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/chiken%20buffalo/chiken%20buffalo.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/chiken%20buffalo/chiken%20buffalo.usdz",
-      "order": 72
+      "order": 86
     },
     "pesto-turkey": {
       "name": "pesto turkey",
@@ -406,7 +406,7 @@
       "name": "پیبو سیگنیچر",
       "category": "پیش غذا",
       "desc": "سیب‌زمینی، قارچ‌ و پنیر، بیکن ایرلندی",
-      "price": 480000,
+      "price": 550000,
       "emoji": "🍟",
       "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/signature/signature.webp",
       "diameter": null,
@@ -415,13 +415,13 @@
       "sizes": [],
       "glb": "models/pibo-signature.glb",
       "usdz": "models/pibo-signature.usdz",
-      "order": 7
+      "order": 9
     },
     "classic-fries": {
       "name": "کلاسیک فرایز",
       "category": "پیش غذا",
       "desc": "",
-      "price": 250000,
+      "price": 280000,
       "emoji": "🍟",
       "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/fries/fries.webp",
       "diameter": null,
@@ -430,7 +430,7 @@
       "sizes": [],
       "glb": "",
       "usdz": "",
-      "order": 8
+      "order": 10
     },
     "cola": {
       "name": "کولا",
@@ -451,7 +451,7 @@
       "name": "وجترین",
       "category": "ایتالیایی",
       "desc": "كدو گريل شده, بادمجان گريل شده، سس پستو، موزارلا، قارچ، گوجه گيلاسى، فلفل\nدلمه، زيتون",
-      "price": 740000,
+      "price": 840000,
       "emoji": "🍽️",
       "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/vegeterian/vegeterian.webp",
       "diameter": null,
@@ -460,7 +460,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 800000,
+          "price": 900000,
           "doughColors": [
             "plain",
             "green"
@@ -472,7 +472,7 @@
         },
         {
           "diameter": 25,
-          "price": 740000,
+          "price": 840000,
           "doughColors": [
             "plain",
             "green"
@@ -485,13 +485,13 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/vegeterian/vegeterian.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/vegeterian/vegeterian.usdz",
-      "order": 77
+      "order": 91
     },
     "آب-معدنی": {
       "name": "آب معدنی",
       "category": "نوشیدنی",
       "desc": "",
-      "price": 40000,
+      "price": 45000,
       "emoji": "🥤",
       "image": "",
       "diameter": null,
@@ -506,7 +506,7 @@
       "name": "میستو بیانکو",
       "category": "ایتالیایی",
       "desc": "بيكن ايرلندی، سس خامه، موزارلا, قارچ, فلفل دلمه، زيتون",
-      "price": 960000,
+      "price": 1110000,
       "emoji": "🍽️",
       "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.webp",
       "diameter": null,
@@ -515,7 +515,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 1190000,
+          "price": 1330000,
           "doughColors": [
             "plain"
           ],
@@ -526,7 +526,7 @@
         },
         {
           "diameter": 25,
-          "price": 960000,
+          "price": 1110000,
           "doughColors": [
             "plain"
           ],
@@ -538,13 +538,13 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.usdz",
-      "order": 74
+      "order": 88
     },
     "salamy": {
       "name": "سالامی",
       "category": "ایتالیایی",
       "desc": "سالامى، سس مخصوص پيبو، موزارلا، قارچ، فلفل دلمه، زيتون",
-      "price": 840000,
+      "price": 948000,
       "emoji": "🍽️",
       "image": "",
       "diameter": null,
@@ -553,7 +553,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 988000,
+          "price": 1080000,
           "doughColors": [
             "plain"
           ],
@@ -564,7 +564,7 @@
         },
         {
           "diameter": 25,
-          "price": 840000,
+          "price": 948000,
           "doughColors": [
             "plain"
           ],
@@ -576,7 +576,7 @@
       ],
       "glb": "models/salamy.glb",
       "usdz": "models/salamy.usdz",
-      "order": 76
+      "order": 90
     },
     "garlic-bread": {
       "name": "گارلیک برد",
@@ -598,7 +598,7 @@
       "name": "پستو استیک",
       "category": "ایتالیایی",
       "desc": "استيک گوساله مرينت شده ,موزارلا،سس\nپستو،قارچ",
-      "price": 1165000,
+      "price": 1270000,
       "emoji": "🍽️",
       "image": "",
       "diameter": null,
@@ -607,7 +607,7 @@
       "sizes": [
         {
           "diameter": 30,
-          "price": 1290000,
+          "price": 1395000,
           "doughColors": [
             "plain",
             "green"
@@ -619,7 +619,7 @@
         },
         {
           "diameter": 25,
-          "price": 1165000,
+          "price": 1270000,
           "doughColors": [
             "plain",
             "green"
@@ -632,7 +632,7 @@
       ],
       "glb": "models/pesto-steak.glb",
       "usdz": "models/pesto-steak.usdz",
-      "order": 58
+      "order": 82
     },
     "fanta": {
       "name": "فانتا",
