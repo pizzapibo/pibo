@@ -630,9 +630,9 @@
           "image": ""
         }
       ],
-      "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pestosteak/pestosteak.glb",
+      "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pestosteak/pesto.glb",
       "usdz": "models/pesto-steak.usdz",
-      "order": 84
+      "order": 95
     },
     "fanta": {
       "name": "فانتا",
