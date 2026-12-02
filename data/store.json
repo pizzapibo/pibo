@@ -36,7 +36,7 @@
       ],
       "glb": "models/truffle-chicken.glb",
       "usdz": "models/truffle-chicken.usdz",
-      "order": 85
+      "order": 86
     },
     "garlic-steak": {
       "name": "گارلیک استیک",
@@ -112,7 +112,7 @@
       ],
       "glb": "models/smoky-beef.glb",
       "usdz": "models/smoky-beef.usdz",
-      "order": 84
+      "order": 85
     },
     "pibo-chef-special": {
       "name": "موناکو",
@@ -150,7 +150,7 @@
       ],
       "glb": "models/pibo-chef-special.glb",
       "usdz": "models/pibo-chef-special.usdz",
-      "order": 93
+      "order": 94
     },
     "margherita": {
       "name": "مارگاریتا",
@@ -190,7 +190,7 @@
       ],
       "glb": "models/margherita.glb",
       "usdz": "models/margherita.usdz",
-      "order": 92
+      "order": 93
     },
     "misto-speciale": {
       "name": "میستو روسو",
@@ -228,7 +228,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.usdz",
-      "order": 87
+      "order": 88
     },
     "pepperoni": {
       "name": "پپرونی",
@@ -266,7 +266,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pepperoni/pepperoni.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pepperoni/pepperoni.usdz",
-      "order": 89
+      "order": 90
     },
     "buffalo-chicken": {
       "name": "بوفالو چیکن",
@@ -304,7 +304,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/chiken%20buffalo/chiken%20buffalo.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/chiken%20buffalo/chiken%20buffalo.usdz",
-      "order": 86
+      "order": 87
     },
     "pesto-turkey": {
       "name": "pesto turkey",
@@ -485,7 +485,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/vegeterian/vegeterian.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/vegeterian/vegeterian.usdz",
-      "order": 91
+      "order": 92
     },
     "آب-معدنی": {
       "name": "آب معدنی",
@@ -538,7 +538,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.usdz",
-      "order": 88
+      "order": 89
     },
     "salamy": {
       "name": "سالامی",
@@ -576,7 +576,7 @@
       ],
       "glb": "models/salamy.glb",
       "usdz": "models/salamy.usdz",
-      "order": 90
+      "order": 91
     },
     "garlic-bread": {
       "name": "گارلیک برد",
@@ -630,9 +630,9 @@
           "image": ""
         }
       ],
-      "glb": "models/pesto-steak.glb",
+      "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pestosteak/pestosteak.glb",
       "usdz": "models/pesto-steak.usdz",
-      "order": 82
+      "order": 84
     },
     "fanta": {
       "name": "فانتا",
