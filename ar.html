@@ -54,7 +54,7 @@
       rotation-per-second="18deg"
       ar
       ar-modes="webxr"
-      ar-scale="fixed"
+      ar-scale="auto"
       ar-placement="floor"
       shadow-intensity="1"
       exposure="1"
@@ -73,7 +73,7 @@
 
   <div class="ar-page-info">
     <h1 id="pizza-name">در حال بارگذاری…</h1>
-    <p>برای مشاهده در فضای واقعی، روی دکمه دستگاه خودتان بزنید — اندروید از دوربین داخل Chrome و آیفون از Quick Look استفاده می‌کند.</p>
+    <p>برای قرار دادن روی سطح صاف، دوربین را آرام روی زمین یا میز حرکت دهید و روی سطح ضربه بزنید. برای بزرگ‌نمایی یا کوچک‌نمایی در AR از دو انگشت استفاده کنید؛ اندازه شروع بر اساس اندازه واقعی محصول تنظیم می‌شود.</p>
   </div>
 </div>
 
@@ -197,8 +197,18 @@
       // have its own 3D model. falls back to the product-level files.
       const sizeIndex = params.get("size");
       let activeSize = null;
-      if(sizeIndex !== null && Array.isArray(product.sizes)){
-        activeSize = product.sizes[parseInt(sizeIndex, 10)] || null;
+      if(Array.isArray(product.sizes)){
+        if(sizeIndex !== null){
+          const parsedSizeIndex = Number.parseInt(sizeIndex, 10);
+          if(Number.isInteger(parsedSizeIndex) && parsedSizeIndex >= 0){
+            activeSize = product.sizes[parsedSizeIndex] || null;
+          }
+        }
+        // QR links and older menu links may not carry a size. In that case,
+        // use the first enabled size so the AR model still has a real target.
+        if(!activeSize){
+          activeSize = product.sizes.find(size => size && size.enabled !== false && Number(size.diameter) > 0) || null;
+        }
       }
       const effectiveGlb = (activeSize && activeSize.glb) ? activeSize.glb : product.glb;
       const effectiveUsdz = (activeSize && activeSize.usdz) ? activeSize.usdz : product.usdz;
@@ -326,6 +336,25 @@
       fallbackTitle.textContent = "در حال رندر مدل سه‌بعدی…";
       const renderResult = Promise.race([
         new Promise(res => viewer.addEventListener("load", () => {
+          // Normalize the loaded model to the product's declared physical
+          // diameter (cm -> m). This makes its initial AR size real-world size
+          // even when the source GLB was exported in arbitrary units.
+          try{
+            const targetDiameterCm = Number(activeSize && activeSize.diameter);
+            if(Number.isFinite(targetDiameterCm) && targetDiameterCm > 0 && typeof viewer.getDimensions === "function"){
+              const dimensions = viewer.getDimensions();
+              const modelDiameterMeters = Math.max(Math.abs(dimensions.x || 0), Math.abs(dimensions.z || 0));
+              if(modelDiameterMeters > 0.0001){
+                const factor = (targetDiameterCm / 100) / modelDiameterMeters;
+                if(Number.isFinite(factor) && factor > 0){
+                  viewer.setAttribute("scale", `${factor} ${factor} ${factor}`);
+                  viewer.dataset.piboRealDiameterCm = String(targetDiameterCm);
+                }
+              }
+            }
+          }catch(sizeError){
+            console.warn("PIBO: could not normalize model to product dimensions", sizeError);
+          }
           res(true);
           if(isAndroid && glbUrl) androidButton.disabled = false;
         }, { once: true })),
