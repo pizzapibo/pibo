@@ -53,7 +53,7 @@
       auto-rotate-delay="1200"
       rotation-per-second="18deg"
       ar
-      ar-modes="scene-viewer webxr quick-look"
+      ar-modes="webxr scene-viewer quick-look"
       ar-scale="fixed"
       ar-placement="floor"
       shadow-intensity="1"
@@ -239,59 +239,67 @@
       const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
       const isAndroid = /Android/.test(ua);
 
-      function addArButton(href, label, needsPosterFirst){
-        const arLink = document.createElement("a");
-        arLink.href = href;
-        arLink.className = "ar-launch-btn";
+      // Two explicit platform buttons are always shown. The button for the
+      // other operating system stays disabled; it never launches the wrong AR app.
+      const arControls = document.createElement("div");
+      arControls.className = "ar-platform-controls";
+      arControls.setAttribute("aria-label", "انتخاب روش مشاهده واقعیت افزوده");
 
-        if(needsPosterFirst){
-          // Apple requires the <img> to be the literal first child of the
-          // rel="ar" link, otherwise Quick Look shows an extra "Object"
-          // preview step instead of jumping straight into the AR camera.
-          const posterImg = document.createElement("img");
-          posterImg.src = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'%3E%3C/svg%3E";
-          posterImg.style.cssText = "width:1px;height:1px;opacity:0;position:absolute;";
-          arLink.appendChild(posterImg);
-        }
-        const labelSpan = document.createElement("span");
-        labelSpan.textContent = label;
-        arLink.appendChild(labelSpan);
+      const androidButton = document.createElement("button");
+      androidButton.type = "button";
+      androidButton.className = "ar-launch-btn ar-platform-btn";
+      androidButton.textContent = "مشاهده در Android";
+      androidButton.disabled = true;
+      androidButton.setAttribute("aria-label", "مشاهده واقعیت افزوده در اندروید");
 
-        arLink.addEventListener("click", () => {
-          const original = labelSpan.textContent;
-          labelSpan.textContent = "در حال آماده‌سازی… لطفاً صبر کنید";
-          arLink.style.pointerEvents = "none";
-          setTimeout(() => {
-            labelSpan.textContent = original;
-            arLink.style.pointerEvents = "";
-          }, 15000);
-        });
-        document.querySelector(".ar-viewer-wrap").appendChild(arLink);
-        return arLink;
-      }
+      const iosLink = document.createElement("a");
+      iosLink.className = "ar-launch-btn ar-platform-btn";
+      iosLink.textContent = "مشاهده در iOS";
+      iosLink.setAttribute("aria-label", "مشاهده واقعیت افزوده در آیفون و آیپد");
+      // Quick Look requires an image as the literal first child of rel=ar.
+      const iosPoster = document.createElement("img");
+      iosPoster.src = "data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=";
+      iosPoster.alt = "";
+      iosPoster.style.cssText = "width:1px;height:1px;opacity:0;position:absolute;";
+      iosLink.appendChild(iosPoster);
+      const iosLabel = document.createElement("span");
+      iosLabel.textContent = "مشاهده در iOS";
+      iosLink.appendChild(iosLabel);
 
       if(isIOS && usdzUrl){
-        // Quick Look — triggered by a plain <a rel="ar"> anchor.
-        const arLink = addArButton(usdzUrl + "#allowsContentScaling=0", "مشاهده در فضای واقعی (AR)", true);
-        arLink.setAttribute("rel", "ar");
-      }else if(isAndroid && glbUrl){
-        // Scene Viewer — triggered by a Google-documented intent:// link,
-        // independent of model-viewer's own AR button/rendering state.
-        // Google's documented Scene Viewer intent. The handler package is the
-        // Google app (not com.google.ar.core), otherwise Chrome can't resolve it.
-        // ar_preferred = AR when supported, otherwise the 3D viewer instead of failing.
-        const sceneParams = new URLSearchParams({
-          file: glbUrl,
-          mode: "ar_preferred",
-          resizable: "false",
-          title: product.name || "PIBO",
-          link: location.href
-        });
-        const fallbackUrl = encodeURIComponent(location.href.split("#")[0] + "#pibo-no-ar-fallback");
-        const intentUrl = `intent://arvr.google.com/scene-viewer/1.0?${sceneParams.toString()}#Intent;scheme=https;package=com.google.android.googlequicksearchbox;action=android.intent.action.VIEW;S.browser_fallback_url=${fallbackUrl};end;`;
-        addArButton(intentUrl, "مشاهده در فضای واقعی (AR)", false);
+        iosLink.href = usdzUrl + "#allowsContentScaling=0";
+        iosLink.setAttribute("rel", "ar");
+      }else{
+        iosLink.removeAttribute("href");
+        iosLink.setAttribute("aria-disabled", "true");
+        iosLink.classList.add("is-disabled");
       }
-
+      if(isAndroid && glbUrl){
+        androidButton.addEventListener("click", () => {
+          // Call from the direct tap handler to preserve Android's user-gesture
+          // requirement. Model Viewer chooses the supported native AR route.
+          if(typeof viewer.activateAR !== "function"){
+            fallbackTitle.textContent = "امکان اجرای AR در این مرورگر وجود ندارد";
+            fallbackText.textContent = "لطفاً صفحه را در Chrome به‌روز باز کنید و سرویس Google Play Services for AR را بررسی کنید.";
+            fallback.classList.add("show");
+            return;
+          }
+          try{
+            const activation = viewer.activateAR();
+            if(activation && typeof activation.catch === "function") activation.catch(err => {
+              fallbackTitle.textContent = "اجرای واقعیت افزوده ناموفق بود";
+              fallbackText.textContent = (err && err.message) || "مرورگر نتوانست AR را اجرا کند. Chrome و Google Play Services for AR را بررسی کنید.";
+              fallback.classList.add("show");
+            });
+          }catch(err){
+            fallbackTitle.textContent = "اجرای واقعیت افزوده ناموفق بود";
+            fallbackText.textContent = (err && err.message) || "این دستگاه یا مرورگر از مسیر AR پشتیبانی نمی‌کند.";
+            fallback.classList.add("show");
+          }
+        });
+      }
+      arControls.append(androidButton, iosLink);
+      document.querySelector(".ar-viewer-wrap").appendChild(arControls);
       const arButtonReady = (isIOS && !!usdzUrl) || (isAndroid && !!glbUrl);
 
       if(!glbUrl){
@@ -308,8 +316,14 @@
 
       fallbackTitle.textContent = "در حال رندر مدل سه‌بعدی…";
       const renderResult = Promise.race([
-        new Promise(res => viewer.addEventListener("load", () => res(true), { once: true })),
-        new Promise(res => viewer.addEventListener("error", () => res(false), { once: true })),
+        new Promise(res => viewer.addEventListener("load", () => {
+          res(true);
+          if(isAndroid && glbUrl) androidButton.disabled = false;
+        }, { once: true })),
+        new Promise(res => viewer.addEventListener("error", () => {
+          res(false);
+          androidButton.disabled = true;
+        }, { once: true })),
         new Promise(res => setTimeout(() => res(false), 60000))
       ]);
       viewer.setAttribute("src", glbUrl);

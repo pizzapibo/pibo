@@ -1004,3 +1004,21 @@ html.is-android .ar-launch-btn::after{
   0%,100%{transform:scale(.97);opacity:.85}
   50%{transform:scale(1.1);opacity:0}
 }
+
+/* Separate native AR launchers: Android uses Model Viewer activation,
+   while iOS uses Apple's rel=ar / Quick Look URL. */
+.ar-platform-controls{
+  position:absolute;z-index:7;left:50%;bottom:22px;transform:translateX(-50%);
+  width:min(94%,520px);display:flex;justify-content:center;gap:12px;
+}
+.ar-platform-btn{
+  position:relative;inset:auto;left:auto;bottom:auto;transform:none;
+  flex:1;min-width:0;justify-content:center;white-space:nowrap;
+  padding:14px 12px;font:inherit;cursor:pointer;
+}
+.ar-platform-btn:active{transform:translateY(1px)}
+.ar-platform-btn:disabled,.ar-platform-btn.is-disabled{
+  opacity:.38;filter:grayscale(.8);cursor:not-allowed;pointer-events:none;
+  animation:none;box-shadow:none;
+}
+@media(max-width:380px){.ar-platform-controls{gap:7px}.ar-platform-btn{font-size:.78rem;padding:13px 8px}}
