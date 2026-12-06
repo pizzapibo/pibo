@@ -53,7 +53,7 @@
       auto-rotate-delay="1200"
       rotation-per-second="18deg"
       ar
-      ar-modes="webxr scene-viewer quick-look"
+      ar-modes="webxr"
       ar-scale="fixed"
       ar-placement="floor"
       shadow-intensity="1"
@@ -73,7 +73,7 @@
 
   <div class="ar-page-info">
     <h1 id="pizza-name">در حال بارگذاری…</h1>
-    <p>برای مشاهده در فضای واقعی، روی دکمه AR بزنید — روی آیفون به‌صورت خودکار Quick Look و روی اندروید Scene Viewer باز می‌شود.</p>
+    <p>برای مشاهده در فضای واقعی، روی دکمه دستگاه خودتان بزنید — اندروید از دوربین داخل Chrome و آیفون از Quick Look استفاده می‌کند.</p>
   </div>
 </div>
 
@@ -236,8 +236,9 @@
       // The viewer itself reports load/error, avoiding duplicate bandwidth
       // consumption for large R2 assets.
       const ua = navigator.userAgent;
-      const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      const isAndroid = /Android/.test(ua);
+      const isIOS = /iPad|iPhone|iPod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      const platformHint = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "";
+      const isAndroid = /Android/i.test(ua) || /Android/i.test(platformHint);
 
       // Two explicit platform buttons are always shown. The button for the
       // other operating system stays disabled; it never launches the wrong AR app.
@@ -254,7 +255,6 @@
 
       const iosLink = document.createElement("a");
       iosLink.className = "ar-launch-btn ar-platform-btn";
-      iosLink.textContent = "مشاهده در iOS";
       iosLink.setAttribute("aria-label", "مشاهده واقعیت افزوده در آیفون و آیپد");
       // Quick Look requires an image as the literal first child of rel=ar.
       const iosPoster = document.createElement("img");
@@ -275,12 +275,21 @@
         iosLink.classList.add("is-disabled");
       }
       if(isAndroid && glbUrl){
+        // Android is intentionally WebXR-only: AR opens through the browser's
+        // camera instead of handing the user off to the external Scene Viewer.
+        // Keep disabled until the GLB has actually loaded.
         androidButton.addEventListener("click", () => {
+          if(!viewer.loaded){
+            fallbackTitle.textContent = "مدل سه‌بعدی هنوز آماده نیست";
+            fallbackText.textContent = "برای اجرای AR ابتدا باید فایل GLB با موفقیت بارگذاری شود. اتصال اینترنت، آدرس فایل و دسترسی CORS را بررسی کنید.";
+            fallback.classList.add("show");
+            return;
+          }
           // Call from the direct tap handler to preserve Android's user-gesture
           // requirement. Model Viewer chooses the supported native AR route.
           if(typeof viewer.activateAR !== "function"){
             fallbackTitle.textContent = "امکان اجرای AR در این مرورگر وجود ندارد";
-            fallbackText.textContent = "لطفاً صفحه را در Chrome به‌روز باز کنید و سرویس Google Play Services for AR را بررسی کنید.";
+            fallbackText.textContent = "این مرورگر از WebXR پشتیبانی نمی‌کند. صفحه را با Chrome به‌روز و از طریق HTTPS باز کنید و نصب بودن Google Play Services for AR را بررسی کنید.";
             fallback.classList.add("show");
             return;
           }
@@ -288,12 +297,12 @@
             const activation = viewer.activateAR();
             if(activation && typeof activation.catch === "function") activation.catch(err => {
               fallbackTitle.textContent = "اجرای واقعیت افزوده ناموفق بود";
-              fallbackText.textContent = (err && err.message) || "مرورگر نتوانست AR را اجرا کند. Chrome و Google Play Services for AR را بررسی کنید.";
+              fallbackText.textContent = (err && err.message) || "Chrome نتوانست دوربین و WebXR را اجرا کند. مجوز دوربین، HTTPS و Google Play Services for AR را بررسی کنید.";
               fallback.classList.add("show");
             });
           }catch(err){
             fallbackTitle.textContent = "اجرای واقعیت افزوده ناموفق بود";
-            fallbackText.textContent = (err && err.message) || "این دستگاه یا مرورگر از مسیر AR پشتیبانی نمی‌کند.";
+            fallbackText.textContent = (err && err.message) || "این دستگاه یا مرورگر از WebXR پشتیبانی نمی‌کند. Chrome و Google Play Services for AR را بررسی کنید.";
             fallback.classList.add("show");
           }
         });
@@ -323,6 +332,10 @@
         new Promise(res => viewer.addEventListener("error", () => {
           res(false);
           androidButton.disabled = true;
+          if(isAndroid){
+            fallbackTitle.textContent = "فایل سه‌بعدی بارگذاری نشد";
+            fallbackText.textContent = "دکمه Android فعال نمی‌شود چون مرورگر نتوانسته مدل GLB را بارگذاری کند. آدرس فایل، عمومی بودن آن و CORS هاست را بررسی کنید.";
+          }
         }, { once: true })),
         new Promise(res => setTimeout(() => res(false), 60000))
       ]);
