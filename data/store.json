@@ -6,7 +6,7 @@
       "desc": "مرغ مرينت شده،موزارلا،قارچ,سس\nترافل، فلفل دلمه، زيتون",
       "price": 870000,
       "emoji": "🍽️",
-      "image": "",
+      "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/truffle/truffle.webp",
       "diameter": null,
       "arEnabled": true,
       "hasSizes": true,
@@ -34,9 +34,9 @@
           "image": ""
         }
       ],
-      "glb": "models/truffle-chicken.glb",
-      "usdz": "models/truffle-chicken.usdz",
-      "order": 86
+      "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/truffle/truffle.glb",
+      "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/truffle/truffle.usdz",
+      "order": 88
     },
     "garlic-steak": {
       "name": "گارلیک استیک",
@@ -112,7 +112,7 @@
       ],
       "glb": "models/smoky-beef.glb",
       "usdz": "models/smoky-beef.usdz",
-      "order": 85
+      "order": 87
     },
     "pibo-chef-special": {
       "name": "موناکو",
@@ -150,7 +150,7 @@
       ],
       "glb": "models/pibo-chef-special.glb",
       "usdz": "models/pibo-chef-special.usdz",
-      "order": 94
+      "order": 100
     },
     "margherita": {
       "name": "مارگاریتا",
@@ -190,7 +190,7 @@
       ],
       "glb": "models/margherita.glb",
       "usdz": "models/margherita.usdz",
-      "order": 93
+      "order": 99
     },
     "misto-speciale": {
       "name": "میستو روسو",
@@ -228,7 +228,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.usdz",
-      "order": 88
+      "order": 90
     },
     "pepperoni": {
       "name": "پپرونی",
@@ -266,7 +266,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pepperoni/pepperoni.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pepperoni/pepperoni.usdz",
-      "order": 90
+      "order": 93
     },
     "buffalo-chicken": {
       "name": "بوفالو چیکن",
@@ -304,7 +304,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/chiken%20buffalo/chiken%20buffalo.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/chiken%20buffalo/chiken%20buffalo.usdz",
-      "order": 87
+      "order": 89
     },
     "pesto-turkey": {
       "name": "pesto turkey",
@@ -485,7 +485,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/vegeterian/vegeterian.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/vegeterian/vegeterian.usdz",
-      "order": 92
+      "order": 98
     },
     "آب-معدنی": {
       "name": "آب معدنی",
@@ -538,7 +538,7 @@
       ],
       "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.glb",
       "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/misto/misto.usdz",
-      "order": 89
+      "order": 92
     },
     "salamy": {
       "name": "سالامی",
@@ -546,7 +546,7 @@
       "desc": "سالامى، سس مخصوص پيبو، موزارلا، قارچ، فلفل دلمه، زيتون",
       "price": 948000,
       "emoji": "🍽️",
-      "image": "",
+      "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/salamy/salamy.webp",
       "diameter": null,
       "arEnabled": true,
       "hasSizes": true,
@@ -574,9 +574,9 @@
           "image": ""
         }
       ],
-      "glb": "models/salamy.glb",
-      "usdz": "models/salamy.usdz",
-      "order": 91
+      "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/salamy/salamy.glb",
+      "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/salamy/salamy.usdz",
+      "order": 94
     },
     "garlic-bread": {
       "name": "گارلیک برد",
@@ -600,7 +600,7 @@
       "desc": "استيک گوساله مرينت شده ,موزارلا،سس\nپستو،قارچ",
       "price": 1270000,
       "emoji": "🍽️",
-      "image": "",
+      "image": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pestosteak/pestosteak.webp",
       "diameter": null,
       "arEnabled": true,
       "hasSizes": true,
@@ -630,9 +630,9 @@
           "image": ""
         }
       ],
-      "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pestosteak/pesto.glb",
-      "usdz": "models/pesto-steak.usdz",
-      "order": 95
+      "glb": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pestosteak/pestosteak.glb",
+      "usdz": "https://pub-18dee76617da4ac39db0e1e9161b3c8b.r2.dev/pestosteak/pestosteak.usdz",
+      "order": 85
     },
     "fanta": {
       "name": "فانتا",
